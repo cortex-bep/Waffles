@@ -63,3 +63,9 @@ test('Ambient spectrum stays in a separate upper band from the centered lyrics a
   assert.match(html, /#a-lyrics[{][^}]*max-height:38vh;[^}]*overflow-y:auto/);
   assert.match(html, /#a-lyrics[{][^}]*background:radial-gradient[(]ellipse at center,rgba[(]0,0,0,[.]92[)]/);
 });
+
+test('Local library empty state describes on-device persistence accurately', () => {
+  const html = read('index.html');
+  assert.match(html, /Your music stays on this device/);
+  assert.doesNotMatch(html, /They stay until you close the app/);
+});
