@@ -1,0 +1,10 @@
+{
+  "name": "waffly-aruu-source",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:server": "npm --prefix recognition-server test",
+    "test:all": "npm test && npm run test:server"
+  }
+}

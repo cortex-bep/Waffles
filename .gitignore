@@ -1,0 +1,26 @@
+# Node dependencies and logs
+node_modules/
+**/node_modules/
+npm-debug.log*
+
+# Android / Gradle generated files
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+**/local.properties
+*.hprof
+
+# Signing material and local secrets
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+!.env.example
+
+# IDE / OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
