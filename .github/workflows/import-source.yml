@@ -3,7 +3,7 @@ name: Import Waffly-aruu source archive
 on:
   push:
     paths:
-      - "waffly-aruu-cloud-infra-update.zip"
+      - "waffly-aruu-cloud-infra-update*.zip"
   workflow_dispatch:
 
 permissions:
@@ -19,8 +19,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          archive="waffly-aruu-cloud-infra-update.zip"
-          test -f "$archive"
+          mapfile -t archives < <(find . -maxdepth 1 -type f -name 'waffly-aruu-cloud-infra-update*.zip' -print)
+          if [ "${#archives[@]}" -ne 1 ]; then
+            echo "Expected exactly one Waffly-aruu source ZIP; found ${#archives[@]}."
+            exit 1
+          fi
+          archive="${archives[0]}"
           unzip -q "$archive" -d /tmp/waffly-import
           test -d /tmp/waffly-import/waffly_work
           cp -a /tmp/waffly-import/waffly_work/. .
