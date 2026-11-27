@@ -57,10 +57,12 @@ test('WebView navigation only permits the exact bundled player and performs WebV
   assert.match(activity, /mainHandler\.post \{[\s\S]*?webView\.loadUrl\("file:\/\/\/android_asset\/index\.html"\)/);
 });
 
-test('Ambient spectrum stays in a separate upper band from the centered lyrics area', () => {
+test('Ambient spectrum and lyrics use non-overlapping reserved screen bands', () => {
   const html = read('index.html');
-  assert.match(html, /#a-spectrum[{][^}]*top:10%;[^}]*height:16vh;[^}]*max-height:170px/);
-  assert.match(html, /#a-lyrics[{][^}]*max-height:38vh;[^}]*overflow-y:auto/);
+  assert.match(html, /#a-spectrum[{][^}]*top:7%;[^}]*height:18vh;[^}]*max-height:180px/);
+  assert.match(html, /#a-lyrics[{][^}]*top:57%;[^}]*transform:translateY\(-50%\);[^}]*max-height:34vh/);
+  assert.match(html, /#a-lyrics \.plain[{][^}]*max-height:30vh/);
+  assert.match(html, /prefers-reduced-motion:reduce/);
   assert.match(html, /#a-lyrics[{][^}]*background:radial-gradient[(]ellipse at center,rgba[(]0,0,0,[.]92[)]/);
 });
 
