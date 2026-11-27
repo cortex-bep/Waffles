@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -57,6 +57,16 @@ jobs:
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish public debug APK release
+        if: github.event_name == 'push' && success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug-${{ github.run_number }}
+          name: Waffly-aruu debug build ${{ github.run_number }}
+          prerelease: true
+          make_latest: false
+          files: android/app/build/outputs/apk/debug/*.apk
 
       - name: Upload Gradle wrapper
         if: always()
