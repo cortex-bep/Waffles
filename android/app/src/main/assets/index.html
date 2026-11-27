@@ -145,8 +145,8 @@ h2.sub{font-size:17px;font-weight:700;margin:18px 18px 4px;letter-spacing:-.01em
   flex-direction:column;align-items:center;justify-content:center}
 #ambient.on{display:flex}
 #ambient .glow,#ambient .pulse{position:absolute;inset:0;pointer-events:none;opacity:0}
-/* Ambient-only cyan flowing spectrum. It sits behind lyrics and never intercepts taps. */
-#a-spectrum{position:absolute;left:-12%;right:-12%;top:50%;height:34vh;min-height:170px;transform:translateY(-50%);z-index:0;pointer-events:none;opacity:.92;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+/* Ambient-only cyan spectrum occupies its own upper band, separate from the centered lyric area. */
+#a-spectrum{position:absolute;left:-12%;right:-12%;top:10%;height:16vh;min-height:90px;max-height:170px;z-index:0;pointer-events:none;opacity:.92;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 #a-spectrum svg{width:200%;height:100%;display:block;filter:drop-shadow(0 0 7px #13cfff) drop-shadow(0 0 20px #087dff);animation:spectrum-drift 12s linear infinite}
 #a-spectrum path{fill:none;stroke:#27d8ff;stroke-width:2.5;vector-effect:non-scaling-stroke}
 #a-spectrum path.soft{stroke:#69eaff;stroke-width:1.2;opacity:.65}
@@ -158,7 +158,7 @@ h2.sub{font-size:17px;font-weight:700;margin:18px 18px 4px;letter-spacing:-.01em
 #ambient.glow-on .pulse.fire{animation:pulse .8s ease-out}
 #a-spectrum svg{transform:scaleY(var(--wave-scale,1));transform-origin:50% 50%;transition:transform .12s linear}
 @keyframes pulse{from{opacity:.42}to{opacity:0}}
-#a-lyrics{position:relative;z-index:2;padding:12px 12vw;text-align:center;max-width:640px;text-shadow:0 2px 16px #000,0 0 24px #000;background:radial-gradient(ellipse at center,rgba(0,0,0,.78) 0%,rgba(0,0,0,.38) 58%,transparent 100%)}
+#a-lyrics{position:relative;z-index:2;padding:12px 12vw;text-align:center;max-width:640px;max-height:38vh;overflow-y:auto;scrollbar-width:none;text-shadow:0 2px 16px #000,0 0 24px #000;background:radial-gradient(ellipse at center,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.35) 100%)}
 #a-lyrics p{margin:0 0 .8em}
 #a-lyrics .prev,#a-lyrics .next{font-size:18px;opacity:.3}
 #a-lyrics .cur{font-size:clamp(26px,7.5vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.02em;animation:fadein .35s}
