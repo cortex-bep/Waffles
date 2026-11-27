@@ -59,7 +59,7 @@ test('WebView navigation only permits the exact bundled player and performs WebV
 
 test('Ambient spectrum stays in a separate upper band from the centered lyrics area', () => {
   const html = read('index.html');
-  assert.match(html, /#a-spectrum\\{[^}]*top:10%;[^}]*height:16vh;[^}]*max-height:170px/);
-  assert.match(html, /#a-lyrics\\{[^}]*max-height:38vh;[^}]*overflow-y:auto/);
-  assert.match(html, /#a-lyrics\\{[^}]*background:radial-gradient\\(ellipse at center,rgba\\(0,0,0,\\.92\\)/);
+  assert.match(html, /#a-spectrum[{][^}]*top:10%;[^}]*height:16vh;[^}]*max-height:170px/);
+  assert.match(html, /#a-lyrics[{][^}]*max-height:38vh;[^}]*overflow-y:auto/);
+  assert.match(html, /#a-lyrics[{][^}]*background:radial-gradient[(]ellipse at center,rgba[(]0,0,0,[.]92[)]/);
 });
